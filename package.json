@@ -1,0 +1,53 @@
+{
+  "name": "loopmaster",
+  "version": "0.1.0",
+  "description": "Durable agent loops for GitHub issues — local receiver + Temporal orchestration",
+  "type": "module",
+  "bin": {
+    "loopmaster": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/cli.ts",
+    "worker": "tsx src/worker.ts",
+    "dev:server": "temporal server start-dev",
+    "prepare": "npm run build"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "cursor",
+    "github",
+    "issues",
+    "temporal",
+    "agents",
+    "automation"
+  ],
+  "author": "Conner Holloway",
+  "license": "MIT",
+  "optionalDependencies": {
+    "@cursor/sdk-darwin-arm64": "^1.0.15",
+    "@cursor/sdk-darwin-x64": "^1.0.15",
+    "@cursor/sdk-linux-arm64": "^1.0.15",
+    "@cursor/sdk-linux-x64": "^1.0.15",
+    "@cursor/sdk-win32-x64": "^1.0.15"
+  },
+  "dependencies": {
+    "@cursor/sdk": "^1.0.0",
+    "@octokit/rest": "^21.1.1",
+    "@temporalio/activity": "~1.11.7",
+    "@temporalio/client": "~1.11.7",
+    "@temporalio/worker": "~1.11.7",
+    "@temporalio/workflow": "~1.11.7",
+    "commander": "^13.1.0",
+    "simple-git": "^3.27.0",
+    "yaml": "^2.7.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}
